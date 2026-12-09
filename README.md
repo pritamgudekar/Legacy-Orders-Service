@@ -19,7 +19,7 @@ layout, `%`-style string formatting and pinned older dependencies.
 ## Run it
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.14 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python app.py            # http://127.0.0.1:8000
 ```
@@ -73,8 +73,7 @@ HTTP calls in `services.py`.
 
 - One flat module per concern, no package, no application factory.
 - Raw SQL strings, `print` for logging, `%` string formatting.
-- `datetime.utcnow()` and Flask 2.2 / Werkzeug 2.2 (deprecation warnings on
-  current Python are expected).
 - SQLite file as the database. A modernization could move it to PostgreSQL.
 
-Tested with Python 3.13.
+Requires Python 3.14 (Flask 3.1 / Werkzeug 3.1, requests 2.33, pytest 9).
+Tested with Python 3.14.

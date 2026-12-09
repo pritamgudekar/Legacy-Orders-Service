@@ -8,7 +8,7 @@ Run:  python app.py        (listens on $PORT, default 8000)
 import os
 import re
 import sqlite3
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from flask import Flask, g, jsonify, request
 
@@ -25,7 +25,7 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 def now_iso():
-    return datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_db():
@@ -333,7 +333,7 @@ def get_rate(conn, currency):
     cached = db.fetch_one(conn, "SELECT * FROM exchange_rates WHERE currency = ?", (currency,))
     if cached:
         fetched = datetime.strptime(cached["fetched_at"], "%Y-%m-%dT%H:%M:%SZ")
-        if datetime.utcnow() - fetched < timedelta(minutes=app.config["RATE_CACHE_MINUTES"]):
+        if datetime.now(timezone.utc).replace(tzinfo=None) - fetched < timedelta(minutes=app.config["RATE_CACHE_MINUTES"]):
             return cached["rate"], False
     try:
         rate = services.fetch_exchange_rate(currency)
